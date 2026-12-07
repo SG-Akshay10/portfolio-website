@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
-  ArrowRight, ArrowUpRight, AudioLines, ChartNoAxesCombined, Code2, FileText, Film, Github,
+  ArrowUpRight, AudioLines, ChartNoAxesCombined, Code2, FileText, Film, Github,
   Layers, MessageSquare, ScanLine, ShieldCheck, type LucideIcon,
 } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
@@ -30,71 +30,39 @@ const projectPreviews = new Map<string, ProjectPreview>([
 
 const defaultPreview: ProjectPreview = { kind: 'Software project', Icon: Code2, tone: 'mint' };
 
-const directorySummaries = new Map([
-  ['Dalal AI', 'Investment tracking and market analysis'],
-  ['Synth-FM', 'Generate a podcast from a topic'],
-  ['SafeScroll', 'Blur sensitive images in Firefox'],
-  ['Chat-with-PDF', 'Ask questions across PDF documents'],
-  ['TweetGuardian', 'Detect abusive language in posts'],
-  ['Fashion-image-segmentation', 'Identify clothing regions in images'],
-  ['ANPR', 'Read number plates from video'],
-  ['Movie-Recommendation', 'Find films based on viewing preferences'],
-]);
+export const Projects: React.FC = () => {
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
-interface ProjectListProps {
-  onOpenProject: (project: ProjectItem) => void;
-}
+  return (
+    <>
+      <div className="project-grid">
+        {RESUME_DATA.projects.map((project) => {
+          const { kind, summary, Icon, tone } = projectPreviews.get(project.name) ?? defaultPreview;
+          return (
+            <article className="panel project-card" key={project.name}>
+              <div className="project-meta">
+                <span className={`icon-tile tone-${tone}`}><Icon size={22} aria-hidden="true" /></span>
+                <span className="eyebrow">{kind}</span>
+              </div>
+              <h3>
+                <button className="card-trigger project-trigger" type="button" aria-haspopup="dialog"
+                  onClick={() => setActiveProject(project)}>
+                  <span>{project.name}</span><ArrowUpRight size={19} aria-hidden="true" />
+                </button>
+              </h3>
+              <p>{summary ?? project.description[0]}</p>
+              <ProjectTechnologies tech={project.tech} />
+              <ProjectLinks project={project} />
+            </article>
+          );
+        })}
+      </div>
+      {activeProject && <ProjectDetails project={activeProject} onClose={() => setActiveProject(null)} />}
+    </>
+  );
+};
 
-export const ProjectDirectory: React.FC<ProjectListProps> = ({ onOpenProject }) => (
-  <aside className="hero-directory" aria-labelledby="hero-directory-title">
-    <h2 id="hero-directory-title">Selected projects</h2>
-    <ul>
-      {RESUME_DATA.projects.map((project) => {
-        const description = directorySummaries.get(project.name);
-        if (!description) return null;
-        const { Icon } = projectPreviews.get(project.name) ?? defaultPreview;
-        return (
-          <li key={project.name}>
-            <button className="directory-project" type="button" aria-haspopup="dialog"
-              aria-label={`View details for ${project.name}`}
-              onClick={() => onOpenProject(project)}>
-              <span className="hero-icon"><Icon size={19} aria-hidden="true" /></span>
-              <span><strong>{project.name}</strong><span>{description}</span></span>
-              <ArrowRight className="directory-arrow" size={17} aria-hidden="true" />
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  </aside>
-);
-
-export const Projects: React.FC<ProjectListProps> = ({ onOpenProject }) => (
-  <div className="project-grid">
-    {RESUME_DATA.projects.map((project) => {
-      const { kind, summary, Icon, tone } = projectPreviews.get(project.name) ?? defaultPreview;
-      return (
-        <article className="panel project-card" key={project.name}>
-          <div className="project-meta">
-            <span className={`icon-tile tone-${tone}`}><Icon size={22} aria-hidden="true" /></span>
-            <span className="eyebrow">{kind}</span>
-          </div>
-          <h3>
-            <button className="card-trigger project-trigger" type="button" aria-haspopup="dialog"
-              onClick={() => onOpenProject(project)}>
-              <span>{project.name}</span><ArrowUpRight size={19} aria-hidden="true" />
-            </button>
-          </h3>
-          <p>{summary ?? project.description[0]}</p>
-          <ProjectTechnologies tech={project.tech} />
-          <ProjectLinks project={project} />
-        </article>
-      );
-    })}
-  </div>
-);
-
-export const ProjectDetails: React.FC<{ project: ProjectItem; onClose: () => void }> = ({ project, onClose }) => (
+const ProjectDetails: React.FC<{ project: ProjectItem; onClose: () => void }> = ({ project, onClose }) => (
   <DetailCard title={project.name} label={projectPreviews.get(project.name)?.kind ?? defaultPreview.kind} onClose={onClose}>
     <p className="detail-lead">{project.description[0]}</p>
     <ProjectTechnologies tech={project.tech} />

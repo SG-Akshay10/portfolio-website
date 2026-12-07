@@ -1,37 +1,44 @@
 import React from 'react';
-import { ArrowDownRight, ChartColumn, Code2, Eye, FileSearch } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Braces, Layers3, MapPin, ScanEye, Workflow } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
-import type { ProjectItem } from '../types';
-import { ProjectDirectory } from './Projects';
 
-const { name, contact } = RESUME_DATA;
-
-const focusAreas = [
-  { title: 'Document search', description: 'Answers grounded in PDFs and documentation.', Icon: FileSearch },
-  { title: 'Data analysis', description: 'Plain-language questions turned into queries and charts.', Icon: ChartColumn },
-  { title: 'Computer vision', description: 'Tools to train and deploy models that work with images.', Icon: Eye },
-  { title: 'Full-stack development', description: 'APIs and web interfaces that bring those tools together.', Icon: Code2 },
+const engineeringFocus = [
+  { title: 'Agentic workflows', description: 'LLM orchestration', Icon: Workflow, tone: 'mint' },
+  { title: 'Retrieval systems', description: 'Semantic search & RAG', Icon: Layers3, tone: 'lilac' },
+  { title: 'Computer vision', description: 'Detection & segmentation', Icon: ScanEye, tone: 'peach' },
+  { title: 'Full-stack engineering', description: 'APIs & web apps', Icon: Braces, tone: 'blue' },
 ];
 
-export const Hero: React.FC<{ onOpenProject: (project: ProjectItem) => void }> = ({ onOpenProject }) => (
+export const Hero: React.FC = () => (
   <section id="hero" className="hero" aria-labelledby="hero-title">
     <div className="hero-intro">
-      <p className="hero-byline">{name} <span aria-hidden="true">/</span> {contact.location}</p>
-      <h1 id="hero-title">From AI models <span>to working <mark>software.</mark></span></h1>
-      <p className="hero-lead">I’m a software engineer working across AI, data, and web development.</p>
-      <ul className="hero-focus">
-        {focusAreas.map(({ title, description, Icon }) => (
-          <li key={title}>
-            <span className="hero-icon"><Icon size={19} aria-hidden="true" /></span>
-            <div><strong>{title}</strong><p>{description}</p></div>
-          </li>
-        ))}
-      </ul>
+      <h1 id="hero-title">Hi, I’m <span className="hero-name"><mark>{RESUME_DATA.name}</mark> </span></h1>
+      <div className="hero-lead">
+        <p>I build AI systems, from training models to building and testing AI agents.</p>
+        <p>My favorite part is figuring out why they get things wrong and what I can change to make them better.</p>
+        <p><strong>I’m open to AI and ML engineering roles.</strong></p>
+      </div>
       <div className="hero-actions">
         <a className="button hero-primary" href="#projects">View all projects <ArrowDownRight size={18} aria-hidden="true" /></a>
         <a className="text-link hero-contact" href="#contact">Get in touch</a>
       </div>
     </div>
-    <ProjectDirectory onOpenProject={onOpenProject} />
+
+    <aside className="engineering-focus" aria-labelledby="engineering-focus-title">
+      <h2 id="engineering-focus-title">Engineering focus</h2>
+      <ul className="engineering-focus-grid">
+        {engineeringFocus.map(({ title, description, Icon, tone }) => (
+          <li key={title}>
+            <span className={`icon-tile tone-${tone}`}><Icon size={19} aria-hidden="true" /></span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+      <footer className="engineering-focus-footer">
+        <span><MapPin size={15} aria-hidden="true" /> {RESUME_DATA.contact.location}</span>
+        <a href="#skills">Tech stack <ArrowRight size={16} aria-hidden="true" /></a>
+      </footer>
+    </aside>
   </section>
 );
