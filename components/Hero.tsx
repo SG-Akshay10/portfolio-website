@@ -1,7 +1,6 @@
 import React from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, BriefcaseBusiness, Eye, Github, Linkedin, MapPin, TrendingDown } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, BriefcaseBusiness, Eye, Github, Linkedin, MapPin } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
-import profileImg from '../assest/images/profile.webp';
 
 const { name, contact, links, experience } = RESUME_DATA;
 const roleIcons = [BriefcaseBusiness, Eye, AudioLines];
@@ -22,23 +21,13 @@ export const Hero: React.FC = () => (
         <a className="button button-primary" href="#projects">Explore my work <ArrowDownRight size={18} aria-hidden="true" /></a>
         <a className="button" href="#contact">Get in touch <ArrowRight size={17} aria-hidden="true" /></a>
       </div>
-      <a className="impact-note" href="#role-1">
-        <span className="icon-tile tone-mint"><TrendingDown size={21} aria-hidden="true" /></span>
-        <span><strong>40% fewer monthly support inquiries</strong>
-          <span>After launching a documentation chatbot at Digital.ai</span>
-        </span>
-        <ArrowDownRight className="row-arrow" size={17} aria-hidden="true" />
-      </a>
     </div>
 
     <aside className="panel profile-panel" aria-label="Profile and career highlights">
       <div className="profile-identity">
-        <div className="profile-photo"><img src={profileImg} alt={`Portrait of ${name}`} width="82" height="88" /></div>
-        <div>
-          <h2>{name}</h2>
-          <p>{RESUME_DATA.title}</p>
-          <p className="profile-location"><MapPin size={14} aria-hidden="true" /> {contact.location}</p>
-        </div>
+        <h2>{name}</h2>
+        <p>{RESUME_DATA.title}</p>
+        <p className="profile-location"><MapPin size={14} aria-hidden="true" /> {contact.location}</p>
       </div>
       <div className="profile-directory">
         <h3 className="eyebrow">Career so far</h3>

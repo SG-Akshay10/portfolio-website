@@ -78,7 +78,7 @@ const App: React.FC = () => {
         <Hero />
         <section id="projects" className="content-section" aria-labelledby="projects-title">
           <div className="section-heading">
-            <h2 id="projects-title">Selected projects</h2>
+            <h2 id="projects-title">Projects</h2>
             <a className="text-link" href={links.github} target="_blank" rel="noreferrer">
               GitHub <ArrowUpRight size={15} aria-hidden="true" />
             </a>

@@ -1,12 +1,17 @@
-import React from 'react';
-import { ArrowUpRight, AudioLines, ChartNoAxesCombined, ChevronDown, Github, ShieldCheck, type LucideIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ArrowUpRight, AudioLines, ChartNoAxesCombined, Code2, FileText, Film, Github,
+  Layers, MessageSquare, ScanLine, ShieldCheck, type LucideIcon,
+} from 'lucide-react';
 import { RESUME_DATA } from '../constants';
+import type { ProjectItem } from '../types';
+import { DetailCard } from './DetailCard';
 
 interface ProjectPreview {
   kind: string;
-  summary: string;
   Icon: LucideIcon;
   tone: string;
+  summary?: string;
   liveLabel?: string;
 }
 
@@ -14,61 +19,81 @@ const projectPreviews = new Map<string, ProjectPreview>([
   ['Dalal AI', { kind: 'Finance', summary: 'Track investments, follow market news, and set alerts for the holdings you care about.', Icon: ChartNoAxesCombined, tone: 'mint' }],
   ['Synth-FM', { kind: 'Audio', summary: 'Turn a topic into a multi-speaker podcast, from the first draft to the final audio mix.', Icon: AudioLines, tone: 'lilac', liveLabel: 'Open app' }],
   ['SafeScroll', { kind: 'Browser extension', summary: 'Blur sensitive images in Firefox with a model that runs directly on your device.', Icon: ShieldCheck, tone: 'peach', liveLabel: 'View add-on' }],
+  ['Chat-with-PDF', { kind: 'Document search', Icon: FileText, tone: 'lilac' }],
+  ['TweetGuardian', { kind: 'Text classification', Icon: MessageSquare, tone: 'peach' }],
+  ['Startup-Hackathon', { kind: 'Full-stack prototype', Icon: Code2, tone: 'mint' }],
+  ['Fashion-image-segmentation', { kind: 'Computer vision', Icon: Layers, tone: 'peach' }],
+  ['ANPR', { kind: 'Computer vision', Icon: ScanLine, tone: 'lilac' }],
+  ['Suicide-Data-Analysis', { kind: 'Data analysis', Icon: ChartNoAxesCombined, tone: 'mint' }],
+  ['Movie-Recommendation', { kind: 'Recommendation system', Icon: Film, tone: 'peach' }],
 ]);
 
+const defaultPreview: ProjectPreview = { kind: 'Software project', Icon: Code2, tone: 'mint' };
+
 export const Projects: React.FC = () => {
-  const featured = RESUME_DATA.projects.flatMap((project) => {
-    const preview = projectPreviews.get(project.name);
-    return preview ? [{ project, preview }] : [];
-  });
-  const archive = RESUME_DATA.projects.filter(({ name }) => !projectPreviews.has(name));
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   return (
     <>
       <div className="project-grid">
-        {featured.map(({ project, preview }) => {
-          const { kind, summary, Icon, tone, liveLabel = 'Open project' } = preview;
+        {RESUME_DATA.projects.map((project) => {
+          const { kind, summary, Icon, tone } = projectPreviews.get(project.name) ?? defaultPreview;
           return (
             <article className="panel project-card" key={project.name}>
               <div className="project-meta">
                 <span className={`icon-tile tone-${tone}`}><Icon size={22} aria-hidden="true" /></span>
                 <span className="eyebrow">{kind}</span>
               </div>
-              <h3>{project.name}</h3>
-              <p>{summary}</p>
-              <div className="tag-list" aria-label="Technologies">
-                {project.tech.split(', ').map((tech) => <span className="tag" key={tech}>{tech}</span>)}
-              </div>
-              <div className="project-actions">
-                <a className="text-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source`}>
-                  <Github size={16} aria-hidden="true" /> Source
-                </a>
-                {project.addonLink && (
-                  <a className="text-link accent-link" href={project.addonLink} target="_blank" rel="noreferrer" aria-label={`${liveLabel}: ${project.name}`}>
-                    {liveLabel} <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
+              <h3>
+                <button className="card-trigger project-trigger" type="button" aria-haspopup="dialog"
+                  onClick={() => setActiveProject(project)}>
+                  <span>{project.name}</span><ArrowUpRight size={19} aria-hidden="true" />
+                </button>
+              </h3>
+              <p>{summary ?? project.description[0]}</p>
+              <ProjectTechnologies tech={project.tech} />
+              <ProjectLinks project={project} />
             </article>
           );
         })}
       </div>
 
-      {archive.length > 0 && (
-        <details className="panel project-archive">
-          <summary><span>More projects <span className="archive-count">({archive.length})</span></span><ChevronDown size={18} aria-hidden="true" /></summary>
-          <ul>
-            {archive.map((project) => (
-              <li key={project.name}>
-                <a className="archive-row" href={project.link} target="_blank" rel="noreferrer">
-                  <span><strong>{project.name}</strong><span>{project.description[0]}</span></span>
-                  <ArrowUpRight className="row-arrow" size={17} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
+      {activeProject && (
+        <DetailCard title={activeProject.name} label={projectPreviews.get(activeProject.name)?.kind ?? defaultPreview.kind}
+          onClose={() => setActiveProject(null)}>
+          <p className="detail-lead">{activeProject.description[0]}</p>
+          <ProjectTechnologies tech={activeProject.tech} />
+          {activeProject.description.length > 1 && (
+            <ul className="detail-list">
+              {activeProject.description.slice(1).map((point) => <li key={point}>{point}</li>)}
+            </ul>
+          )}
+          <ProjectLinks project={activeProject} />
+        </DetailCard>
       )}
     </>
+  );
+};
+
+const ProjectTechnologies: React.FC<{ tech: string }> = ({ tech }) => (
+  <ul className="tag-list" aria-label="Technologies">
+    {tech.split(', ').map((label) => <li className="tag" key={label}>{label}</li>)}
+  </ul>
+);
+
+const ProjectLinks: React.FC<{ project: ProjectItem }> = ({ project }) => {
+  const liveLabel = projectPreviews.get(project.name)?.liveLabel ?? 'Open project';
+
+  return (
+    <div className="project-actions">
+      <a className="text-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source`}>
+        <Github size={16} aria-hidden="true" /> Source
+      </a>
+      {project.addonLink && (
+        <a className="text-link accent-link" href={project.addonLink} target="_blank" rel="noreferrer" aria-label={`${liveLabel}: ${project.name}`}>
+          {liveLabel} <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      )}
+    </div>
   );
 };
