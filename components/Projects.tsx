@@ -1,10 +1,27 @@
-import { ArrowUpRight, AudioLines, ChartNoAxesCombined, ChevronDown, Github, ScanEye } from 'lucide-react';
+import {
+  ArrowUpRight, AudioLines, ChartNoAxesCombined, ChevronDown, CodeXml, FileText, Github,
+  Grid2X2, MessageSquareWarning, Rocket, ScanEye, ScanLine, Ticket, TrendingUp,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
 
-const projectArt = {
+type ProjectArt = {
+  icon: LucideIcon;
+  pattern: 'chart' | 'audio' | 'vision' | 'document' | 'software';
+};
+
+const defaultArt: ProjectArt = { icon: CodeXml, pattern: 'software' };
+const projectArt: Partial<Record<string, ProjectArt>> = {
   'Dalal AI': { icon: ChartNoAxesCombined, pattern: 'chart' },
   'Synth-FM': { icon: AudioLines, pattern: 'audio' },
   SafeScroll: { icon: ScanEye, pattern: 'vision' },
+  'Chat-with-PDF': { icon: FileText, pattern: 'document' },
+  TweetGuardian: { icon: MessageSquareWarning, pattern: 'vision' },
+  'Startup-Hackathon': { icon: Rocket, pattern: 'software' },
+  'Fashion-image-segmentation': { icon: Grid2X2, pattern: 'vision' },
+  ANPR: { icon: ScanLine, pattern: 'document' },
+  'Suicide-Data-Analysis': { icon: TrendingUp, pattern: 'chart' },
+  'Movie-Recommendation': { icon: Ticket, pattern: 'software' },
 };
 
 export function Projects() {
@@ -19,11 +36,11 @@ export function Projects() {
         </div>
         <div className="project-grid">
           {RESUME_DATA.projects.map(({ name, description, tech, link, addonLink }) => {
-            const art = projectArt[name as keyof typeof projectArt];
+            const { icon: Icon, pattern } = projectArt[name] ?? defaultArt;
             const [overview, ...details] = description;
             return (
               <article className="project-card" key={name}>
-                {art && <div className="project-art" data-art={art.pattern} aria-hidden="true"><art.icon strokeWidth={1.6} /></div>}
+                <div className="project-art" data-art={pattern} aria-hidden="true"><Icon strokeWidth={1.6} /></div>
                 <div className="project-content">
                   <h3>{name}</h3>
                   <p>{overview}</p>

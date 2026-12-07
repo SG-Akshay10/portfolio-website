@@ -137,6 +137,16 @@ svg { flex: none; vertical-align: middle; }
   background-image: radial-gradient(circle, var(--art-line) 1px, transparent 1px);
   background-size: 13px 13px;
 }
+.project-art[data-art="document"] {
+  --art: var(--blue);
+  background-color: #222b33;
+  background-image: linear-gradient(0deg, var(--art-line) 1px, transparent 1px);
+  background-size: 100% 12px;
+}
+.project-art[data-art="software"] {
+  --art: var(--button);
+  background-color: #332d20;
+}
 .project-content { display: flex; flex-direction: column; flex: 1; padding: clamp(15px, 2vw, 24px); }
 .project-card h3, .education-entry h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .project-content p, .education-entry p { margin-top: 8px; color: var(--muted); font-size: 14px; }
