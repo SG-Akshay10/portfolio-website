@@ -15,6 +15,7 @@
   --peach: #e9b59d;
   --blue: #a6cde8;
   --contact: #302a1c;
+  --header-height: 65px;
   --sans: Inter, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
@@ -49,7 +50,7 @@ svg { flex: none; vertical-align: middle; }
 .skip-link:focus { transform: translateY(0); }
 
 .site-header { position: sticky; top: 0; z-index: 2; background: var(--tint); border-bottom: 1px solid var(--line); }
-.header-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.header-inner { min-height: calc(var(--header-height) - 1px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
 .monogram { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 8px; background: var(--button); color: var(--button-text); font: 600 13px var(--mono); letter-spacing: -.06em; }
 .navigation, .header-actions { display: flex; align-items: center; }
@@ -67,8 +68,14 @@ svg { flex: none; vertical-align: middle; }
 .button-primary { background: var(--button); color: var(--button-text); }
 .button-primary:hover { background: var(--button-hover); }
 
-.hero { padding-block: clamp(38px, 4.75vw, 72px) 0; }
-.hero-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 70px); }
+.hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(24px, 4svh, 48px) clamp(20px, 3svh, 36px);
+}
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; align-content: center; gap: clamp(28px, 5vw, 70px); }
 .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--accent); font: 600 11px/1.4 var(--mono); letter-spacing: .045em; }
 .signal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 20%, transparent); }
 .hero h1 { margin-top: 16px; font-size: clamp(44px, 6.25vw, 86px); line-height: 1.03; letter-spacing: -.07em; }
@@ -164,6 +171,21 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .project-links .text-link { color: var(--accent); }
 .project-links .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+@media (min-width: 481px) {
+  @supports (grid-template-rows: subgrid) {
+    .project-card,
+    .project-content {
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .project-card { grid-row: span 4; align-self: stretch; }
+    .project-content { grid-row: 2 / span 3; }
+    .project-details { grid-row: 2; }
+    .project-links { grid-row: 3; }
+  }
+}
+
 .experience-list { display: grid; gap: 20px; max-width: 1024px; margin-inline: auto; }
 .experience-entry { padding: clamp(16px, 3vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .experience-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -177,7 +199,7 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .experience-highlights { margin: 20px 0 0; padding-left: 19px; font-size: 15px; }
 .experience-highlights li::marker { color: var(--accent); }
 .experience-highlights > li + li { margin-top: 16px; }
-.experience-highlights ul { margin-top: 8px; padding-left: 20px; border-left: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.experience-highlights ul { margin-top: 8px; padding-left: 20px; color: var(--muted); font-size: 14px; }
 .experience-highlights ul li + li { margin-top: 6px; }
 
 .skills-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; width: min(100%, 768px); margin: 36px auto 0; padding: 0; list-style: none; }
@@ -216,8 +238,8 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 }
 
 @media (max-width: 760px) {
+  :root { --header-height: 61px; }
   .container { width: calc(100% - 36px); }
-  .header-inner { min-height: 60px; }
   .header-contact { display: none; }
   .menu-toggle { display: inline-grid; }
   .navigation { display: none; position: absolute; inset: 100% 0 auto; padding: 12px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }

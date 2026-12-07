@@ -42,11 +42,13 @@ export function Projects() {
               <article className="project-card" key={name}>
                 <div className="project-art" data-art={pattern} aria-hidden="true"><Icon strokeWidth={1.6} /></div>
                 <div className="project-content">
-                  <h3>{name}</h3>
-                  <p>{overview}</p>
-                  <ul className="tag-list">
-                    {tech.split(', ').map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
+                  <div>
+                    <h3>{name}</h3>
+                    <p>{overview}</p>
+                    <ul className="tag-list">
+                      {tech.split(', ').map((tag) => <li key={tag}>{tag}</li>)}
+                    </ul>
+                  </div>
                   {details.length > 0 && (
                     <details className="project-details">
                       <summary>Project details <ChevronDown size={15} /></summary>
