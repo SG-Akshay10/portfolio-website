@@ -1,21 +1,58 @@
-import React from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Layers3, MapPin, ScanEye, Workflow } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, BrainCircuit, Code2, FileText, MapPin, Sparkles } from 'lucide-react';
-import profileImg from '../assest/images/DSC_0609.JPG';
 
-export const Hero: React.FC = () => (
-  <div className="relative py-10 sm:py-12 lg:py-14">
-    <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-4xl">
-      <p className="mb-4 flex items-center gap-2 font-mono text-xs font-medium tracking-wide text-accent sm:text-sm"><span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_0_5px_rgba(217,119,6,.12)]" />  SOFTWARE ENGINEER · BENGALURU, INDIA</p>
-      <h1 className="font-display text-[clamp(3rem,6.5vw,5.7rem)] font-medium leading-[.93] tracking-[-0.065em] text-slate-950 dark:text-white">Building thoughtful<br />intelligence for <span className="text-accent">people.</span></h1>
-      <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">I’m Akshay, a Software Engineer focused on AI, machine learning, and data science, creating useful products from agentic workflows and RAG systems to production-ready ML tools.</p>
-    </motion.div>
-    <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.18 }} className="mt-8 grid gap-3 sm:grid-cols-12">
-      <div className="relative min-h-[230px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#fff8eb] p-6 sm:col-span-7 dark:border-[#303030] dark:bg-[#121212]"><div className="absolute inset-0 opacity-70 [background-image:radial-gradient(circle_at_1px_1px,rgba(217,119,6,.22)_1px,transparent_0)] [background-size:18px_18px] dark:opacity-30" /><div className="relative z-10 flex h-full flex-col justify-between"><div><span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/70 px-3 py-1.5 font-mono text-xs text-accent shadow-sm backdrop-blur dark:bg-[#181818]/80"><Sparkles size={13} /> Available for opportunities</span><h2 className="mt-5 max-w-md text-2xl font-semibold leading-tight tracking-[-.04em] text-slate-900 dark:text-white sm:text-3xl">AI systems that make complex work feel simple.</h2></div><div className="flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300"><span className="rounded-full bg-white/75 px-3 py-1.5 dark:bg-white/10">AI & ML</span><span className="rounded-full bg-white/75 px-3 py-1.5 dark:bg-white/10">Data Science</span><span className="rounded-full bg-white/75 px-3 py-1.5 dark:bg-white/10">Agentic Systems</span></div></div><div className="absolute right-7 top-7 flex h-20 w-20 rotate-12 items-center justify-center rounded-[1.4rem] border border-white/75 bg-white/80 text-accent shadow-xl backdrop-blur-sm dark:border-white/10 dark:bg-[#1b1b1b]/90"><BrainCircuit size={38} strokeWidth={1.5} /></div><div className="absolute bottom-8 right-28 flex h-12 w-12 -rotate-12 items-center justify-center rounded-xl border border-white/75 bg-white/80 text-accent shadow-lg backdrop-blur-sm dark:border-white/10 dark:bg-[#1b1b1b]/90"><Code2 size={22} strokeWidth={1.5} /></div></div>
-      <div className="group relative min-h-[230px] overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 sm:col-span-5 dark:border-[#303030] dark:bg-[#171717]"><img src={profileImg} alt="Akshay S G" className="h-full w-full object-cover object-center grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" /><div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-slate-950/80 to-transparent" /><div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white"><div><p className="text-lg font-semibold tracking-[-.04em]">Akshay S G</p><p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-slate-200"><MapPin size={12} /> Bengaluru, India</p></div><span className="rounded-full bg-white/15 p-2 backdrop-blur"><ArrowUpRight size={16} /></span></div></div>
-      <a href={RESUME_DATA.links.resume} target="_blank" rel="noreferrer" className="group flex items-center justify-between rounded-[1.6rem] border border-slate-200 bg-white px-6 py-5 sm:col-span-5 dark:border-[#303030] dark:bg-[#151515]"><span className="flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200"><span className="rounded-xl bg-accent/10 p-2 text-accent"><FileText size={17} /></span> View my resume</span><ArrowUpRight size={18} className="text-accent transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></a>
-      <a href={`mailto:${RESUME_DATA.contact.email}`} className="group flex items-center justify-between rounded-[1.6rem] bg-accent px-6 py-5 text-white sm:col-span-7"><span className="text-sm font-medium">Let’s make something useful together.</span><ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></a>
-    </motion.div>
-  </div>
-);
+const focusAreas = [
+  { label: 'Agentic workflows', icon: Workflow, detail: 'LLM orchestration', color: 'mint' },
+  { label: 'Retrieval systems', icon: Layers3, detail: 'Semantic search & RAG', color: 'lavender' },
+  { label: 'Computer vision', icon: ScanEye, detail: 'Detection & segmentation', color: 'peach' },
+  { label: 'Full-stack engineering', icon: Braces, detail: 'APIs & web apps', color: 'blue' },
+];
+
+export function Hero() {
+  const { title, contact, links } = RESUME_DATA;
+
+  return (
+    <section id="hero" className="hero" aria-labelledby="hero-title">
+      <div className="container hero-inner">
+        <div className="hero-content">
+          <p className="eyebrow"><span className="signal-dot" /> {title}</p>
+          <h1 id="hero-title">Hi, I’m Akshay.<br /><span>I engineer <mark>AI products.</mark></span></h1>
+          <p className="hero-description">
+            I build AI agents, retrieval systems, and computer vision tools, and turn them into software people can use.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">Explore my work <ArrowDown size={16} /></a>
+            {links.resume && (
+              <a className="button button-outline" href={links.resume} target="_blank" rel="noreferrer">
+                View résumé <ArrowUpRight size={16} />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <section className="focus-panel" aria-labelledby="focus-title">
+          <div className="panel-heading">
+            <h2 id="focus-title">Engineering focus</h2>
+          </div>
+          <ul className="focus-areas">
+            {focusAreas.map(({ label, icon: Icon, detail, color }) => (
+              <li key={label}>
+                <span className="tile-icon" data-color={color}><Icon size={19} aria-hidden="true" /></span>
+                <strong>{label}</strong>
+                <span className="focus-detail">{detail}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="panel-footer">
+            <span><MapPin size={14} aria-hidden="true" /> {contact.location}</span>
+            <a href="#skills">Tech stack <ArrowRight size={14} aria-hidden="true" /></a>
+          </div>
+        </section>
+      </div>
+      <div className="container company-strip">
+        <a className="eyebrow" href="#experience">Experience at <ArrowRight size={15} /></a>
+        {RESUME_DATA.experience.map(({ company }) => <span key={company}>{company}</span>)}
+      </div>
+    </section>
+  );
+}
