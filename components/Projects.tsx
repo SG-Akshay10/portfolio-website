@@ -1,10 +1,10 @@
 import { ArrowUpRight, AudioLines, ChartNoAxesCombined, ChevronDown, Github, ScanEye } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
 
-const projectIcons = {
-  'Dalal AI': ChartNoAxesCombined,
-  'Synth-FM': AudioLines,
-  SafeScroll: ScanEye,
+const projectArt = {
+  'Dalal AI': { icon: ChartNoAxesCombined, pattern: 'chart' },
+  'Synth-FM': { icon: AudioLines, pattern: 'audio' },
+  SafeScroll: { icon: ScanEye, pattern: 'vision' },
 };
 
 export function Projects() {
@@ -19,11 +19,11 @@ export function Projects() {
         </div>
         <div className="project-grid">
           {RESUME_DATA.projects.map(({ name, description, tech, link, addonLink }) => {
-            const Icon = projectIcons[name as keyof typeof projectIcons];
+            const art = projectArt[name as keyof typeof projectArt];
             const [overview, ...details] = description;
             return (
               <article className="project-card" key={name}>
-                {Icon && <div className="project-art" aria-hidden="true"><Icon strokeWidth={1.35} /></div>}
+                {art && <div className="project-art" data-art={art.pattern} aria-hidden="true"><art.icon strokeWidth={1.6} /></div>}
                 <div className="project-content">
                   <h3>{name}</h3>
                   <p>{overview}</p>

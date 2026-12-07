@@ -1,26 +1,24 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Binary, Braces, Layers3, MapPin, ScanEye } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Layers3, MapPin, ScanEye, Workflow } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
-import profileImg from '../assest/images/DSC_0609.JPG';
 
 const focusAreas = [
-  { label: 'Agentic workflows', icon: Braces },
-  { label: 'Retrieval systems', icon: Layers3 },
-  { label: 'Computer vision', icon: ScanEye },
-  { label: 'Full-stack engineering', icon: Binary },
+  { label: 'Agentic workflows', icon: Workflow, detail: 'LLM orchestration', color: 'mint' },
+  { label: 'Retrieval systems', icon: Layers3, detail: 'Semantic search & RAG', color: 'lavender' },
+  { label: 'Computer vision', icon: ScanEye, detail: 'Detection & segmentation', color: 'peach' },
+  { label: 'Full-stack engineering', icon: Braces, detail: 'APIs & web apps', color: 'blue' },
 ];
 
 export function Hero() {
-  const { name, title, contact, links } = RESUME_DATA;
+  const { title, contact, links } = RESUME_DATA;
 
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="container hero-inner">
         <div className="hero-content">
           <p className="eyebrow"><span className="signal-dot" /> {title}</p>
-          <h1 id="hero-title">Practical AI.<br /><em>Engineered to ship.</em></h1>
+          <h1 id="hero-title">Hi, I’m Akshay.<br /><span>I engineer <mark>AI products.</mark></span></h1>
           <p className="hero-description">
-            I’m Akshay, a software engineer building AI products across agentic workflows,
-            retrieval-augmented generation (RAG), and computer vision.
+            I build AI agents, retrieval systems, and computer vision tools, and turn them into software people can use.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore my work <ArrowDown size={16} /></a>
@@ -32,25 +30,24 @@ export function Hero() {
           </div>
         </div>
 
-        <figure className="profile-panel">
+        <section className="focus-panel" aria-labelledby="focus-title">
           <div className="panel-heading">
-            <span>Engineering focus</span>
-            <MapPin size={15} aria-hidden="true" />
+            <h2 id="focus-title">Engineering focus</h2>
           </div>
-          <div className="profile-diagram">
-            <div className="diagram-ring diagram-ring-outer" aria-hidden="true" />
-            <div className="diagram-ring diagram-ring-inner" aria-hidden="true" />
-            <div className="diagram-axis diagram-axis-x" aria-hidden="true" />
-            <div className="diagram-axis diagram-axis-y" aria-hidden="true" />
-            <img className="profile-photo" src={profileImg} alt={name} fetchPriority="high" />
-            <ul className="focus-areas">
-              {focusAreas.map(({ label, icon: Icon }) => (
-                <li key={label}><Icon size={16} aria-hidden="true" /> <span>{label}</span></li>
-              ))}
-            </ul>
+          <ul className="focus-areas">
+            {focusAreas.map(({ label, icon: Icon, detail, color }) => (
+              <li key={label}>
+                <span className="tile-icon" data-color={color}><Icon size={19} aria-hidden="true" /></span>
+                <strong>{label}</strong>
+                <span className="focus-detail">{detail}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="panel-footer">
+            <span><MapPin size={14} aria-hidden="true" /> {contact.location}</span>
+            <a href="#skills">Tech stack <ArrowRight size={14} aria-hidden="true" /></a>
           </div>
-          <figcaption><strong>{name}</strong><span>{contact.location}</span></figcaption>
-        </figure>
+        </section>
       </div>
       <div className="container company-strip">
         <a className="eyebrow" href="#experience">Experience at <ArrowRight size={15} /></a>

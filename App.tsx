@@ -20,13 +20,14 @@ type CopyStatus = 'idle' | 'copied' | 'error';
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dark, setDark] = useState(() => localStorage.getItem('portfolio-theme') === 'dark');
+  const [dark, setDark] = useState(() => localStorage.getItem('portfolio-theme') !== 'light');
   const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
   const copyTimeout = useRef<number>(undefined);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#191816' : '#f7f5ef');
     localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
   }, [dark]);
 
