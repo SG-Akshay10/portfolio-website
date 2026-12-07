@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail, Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { Hero } from './components/Hero';
 import { Experience } from './components/Experience';
-import { Projects } from './components/Projects';
+import { ProjectDetails, Projects } from './components/Projects';
 import { Skills } from './components/Skills';
 import { Education } from './components/Education';
 import { RESUME_DATA } from './constants';
+import type { ProjectItem } from './types';
 import './index.css';
 
 const { name, contact, links } = RESUME_DATA;
@@ -23,6 +24,7 @@ const App: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [copyStatus, setCopyStatus] = useState('');
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   const switchTheme = () => {
     document.documentElement.dataset.theme = darkMode ? 'light' : 'dark';
@@ -75,7 +77,7 @@ const App: React.FC = () => {
       </header>
 
       <main id="main-content" className="site-width">
-        <Hero />
+        <Hero onOpenProject={setActiveProject} />
         <section id="projects" className="content-section" aria-labelledby="projects-title">
           <div className="section-heading">
             <h2 id="projects-title">Projects</h2>
@@ -83,8 +85,10 @@ const App: React.FC = () => {
               GitHub <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
-          <Projects />
+          <Projects onOpenProject={setActiveProject} />
         </section>
+
+        {activeProject && <ProjectDetails project={activeProject} onClose={() => setActiveProject(null)} />}
 
         <section id="experience" className="content-section" aria-labelledby="experience-title">
           <div className="section-heading"><h2 id="experience-title">Work experience</h2></div>

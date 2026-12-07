@@ -1,55 +1,37 @@
 import React from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, BriefcaseBusiness, Eye, Github, Linkedin, MapPin } from 'lucide-react';
+import { ArrowDownRight, ChartColumn, Code2, Eye, FileSearch } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
+import type { ProjectItem } from '../types';
+import { ProjectDirectory } from './Projects';
 
-const { name, contact, links, experience } = RESUME_DATA;
-const roleIcons = [BriefcaseBusiness, Eye, AudioLines];
+const { name, contact } = RESUME_DATA;
 
-export const Hero: React.FC = () => (
+const focusAreas = [
+  { title: 'Document search', description: 'Answers grounded in PDFs and documentation.', Icon: FileSearch },
+  { title: 'Data analysis', description: 'Plain-language questions turned into queries and charts.', Icon: ChartColumn },
+  { title: 'Computer vision', description: 'Tools to train and deploy models that work with images.', Icon: Eye },
+  { title: 'Full-stack development', description: 'APIs and web interfaces that bring those tools together.', Icon: Code2 },
+];
+
+export const Hero: React.FC<{ onOpenProject: (project: ProjectItem) => void }> = ({ onOpenProject }) => (
   <section id="hero" className="hero" aria-labelledby="hero-title">
     <div className="hero-intro">
-      <p className="eyebrow"><span className="identity-dot" /> Software engineer <span aria-hidden="true">/</span> Applied AI</p>
-      <h1 id="hero-title">Building AI <em>for real work.</em></h1>
-      <p className="hero-lead">
-        I’m <strong>Akshay S G</strong>. I build software that helps people find answers,
-        make sense of data, and automate everyday work.
-      </p>
-      <p className="hero-description">
-        My work spans language-model agents, retrieval-augmented generation (RAG), and computer vision.
-      </p>
+      <p className="hero-byline">{name} <span aria-hidden="true">/</span> {contact.location}</p>
+      <h1 id="hero-title">From AI models <span>to working <mark>software.</mark></span></h1>
+      <p className="hero-lead">I’m a software engineer working across AI, data, and web development.</p>
+      <ul className="hero-focus">
+        {focusAreas.map(({ title, description, Icon }) => (
+          <li key={title}>
+            <span className="hero-icon"><Icon size={19} aria-hidden="true" /></span>
+            <div><strong>{title}</strong><p>{description}</p></div>
+          </li>
+        ))}
+      </ul>
       <div className="hero-actions">
-        <a className="button button-primary" href="#projects">Explore my work <ArrowDownRight size={18} aria-hidden="true" /></a>
-        <a className="button" href="#contact">Get in touch <ArrowRight size={17} aria-hidden="true" /></a>
+        <a className="button hero-primary" href="#projects">View all projects <ArrowDownRight size={18} aria-hidden="true" /></a>
+        <a className="text-link hero-contact" href="#contact">Get in touch</a>
       </div>
     </div>
-
-    <aside className="panel profile-panel" aria-label="Profile and career highlights">
-      <div className="profile-identity">
-        <h2>{name}</h2>
-        <p>{RESUME_DATA.title}</p>
-        <p className="profile-location"><MapPin size={14} aria-hidden="true" /> {contact.location}</p>
-      </div>
-      <div className="profile-directory">
-        <h3 className="eyebrow">Career so far</h3>
-        {experience.map((job, index) => {
-          const Icon = roleIcons[index] ?? BriefcaseBusiness;
-          return (
-            <a className="profile-row" href={`#role-${index + 1}`} key={job.company}>
-              <span className={`icon-tile ${['tone-peach', 'tone-lilac', 'tone-mint'][index] ?? 'tone-peach'}`}><Icon size={18} aria-hidden="true" /></span>
-              <span><strong>{job.company}</strong><span>{job.role}</span></span>
-              <ArrowDownRight className="row-arrow" size={16} aria-hidden="true" />
-            </a>
-          );
-        })}
-      </div>
-      <div className="profile-socials">
-        <a className="text-link" href={links.github} target="_blank" rel="noreferrer">
-          <Github size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-        <a className="text-link" href={links.linkedin} target="_blank" rel="noreferrer">
-          <Linkedin size={16} aria-hidden="true" /> LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-      </div>
-    </aside>
+    <ProjectDirectory onOpenProject={onOpenProject} />
   </section>
 );
