@@ -1,4 +1,5 @@
 import { RESUME_DATA } from '../constants';
+import llamaIndexLogo from '../assest/logo/llamaindex-color.svg';
 
 const skillToSlug: Record<string, string> = {
   Python: 'python', C: 'c', JavaScript: 'javascript', 'HTML/CSS': 'html5', 'React.js': 'react', FastAPI: 'fastapi',
@@ -8,34 +9,30 @@ const skillToSlug: Record<string, string> = {
   Ollama: 'ollama', Pandas: 'pandas', NumPy: 'numpy', OpenCV: 'opencv',
 };
 
-const groups = [
-  { title: 'Languages & frameworks', skills: RESUME_DATA.skills.languages },
-  { title: 'AI, ML & data science', skills: RESUME_DATA.skills.ai_ml },
-  { title: 'Databases & tools', skills: RESUME_DATA.skills.tools },
-];
+const { languages, ai_ml, tools } = RESUME_DATA.skills;
+const skills = [...languages, ...ai_ml, ...tools];
 
 export function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="container">
-        <div className="section-heading"><h2 id="skills-title">Tools & technologies</h2></div>
-        <div className="skills-grid">
-          {groups.map(({ title, skills }) => (
-            <div className="skill-group" key={title}>
-              <h3>{title}</h3>
-              <ul>
-                {skills.map((skill) => (
-                  <li key={skill}>
-                    {skillToSlug[skill] && (
-                      <img src={`/logos/${skillToSlug[skill]}-color.svg`} width="20" height="20" loading="lazy" alt="" />
-                    )}
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <div className="section-heading"><h2 id="skills-title">Technical skills</h2></div>
+        <ul className="skills-grid" role="list">
+          {skills.map((skill) => {
+            const slug = skillToSlug[skill];
+            const logo = skill === 'LlamaIndex' ? llamaIndexLogo : slug && `/logos/${slug}-color.svg`;
+            return (
+              <li className="skill-tile" key={skill}>
+                {logo ? (
+                  <img src={logo} width="40" height="40" loading="lazy" alt="" />
+                ) : (
+                  <span className="skill-initial" aria-hidden="true">{skill.charAt(0)}</span>
+                )}
+                <span>{skill}</span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

@@ -154,32 +154,37 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .project-links .text-link { color: var(--accent); }
 .project-links .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.experience-list { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
-.experience-entry { background: var(--surface); }
-.experience-entry + .experience-entry { border-top: 1px solid var(--line); }
-.experience-entry summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 20px; padding: 20px 24px; }
-.experience-entry summary:hover { background: var(--paper); }
-.experience-entry summary > svg { color: var(--accent); }
-.experience-role, .experience-meta, .education-meta { display: grid; gap: 3px; }
-.experience-role strong { font-size: 20px; letter-spacing: -.04em; }
-.experience-role > span, .experience-meta, .education-meta { color: var(--muted); }
-.experience-meta, .education-meta { font: 500 11px/1.5 var(--mono); text-align: right; }
-.experience-highlights { margin: 0; padding: 20px 32px 24px 44px; border-top: 1px solid var(--line); font-size: 14px; }
+.experience-list { display: grid; gap: 20px; max-width: 1024px; margin-inline: auto; }
+.experience-entry { padding: clamp(16px, 3vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.experience-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.experience-role { display: flex; align-items: flex-start; gap: 10px; }
+.experience-icon { display: grid; flex: none; width: 34px; height: 34px; place-items: center; border-radius: 8px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.experience-role h3 { font-size: clamp(18px, 2vw, 22px); line-height: 1.3; letter-spacing: -.035em; }
+.experience-role p { margin-top: 3px; color: var(--muted); font-size: 14px; }
+.experience-meta { display: flex; flex-wrap: wrap; gap: 6px 8px; color: var(--muted); font: 500 11px/1.5 var(--mono); }
+.experience-meta span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--tint); }
+.experience-meta svg { color: var(--accent); }
+.experience-highlights { margin: 20px 0 0; padding-left: 19px; font-size: 15px; }
 .experience-highlights li::marker { color: var(--accent); }
-.experience-highlights > li + li { margin-top: 13px; }
-.experience-highlights ul { margin-top: 6px; padding-left: 22px; color: var(--muted); }
-.experience-highlights ul li + li { margin-top: 5px; }
+.experience-highlights > li + li { margin-top: 16px; }
+.experience-highlights ul { margin-top: 8px; padding-left: 20px; border-left: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.experience-highlights ul li + li { margin-top: 6px; }
 
-.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.skill-group h3 { padding: 13px 16px; border-bottom: 1px solid var(--line); font: 600 12px/1.35 var(--mono); }
-.skill-group ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 16px; list-style: none; }
-.skill-group li { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
-.skill-group img { object-fit: contain; background: #f9f7f1; border-radius: 3px; padding: 2px; }
+.skills-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; width: min(100%, 768px); margin: 36px auto 0; padding: 0; list-style: none; }
+.skill-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; aspect-ratio: 1; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--muted); font: 500 11px/1.35 var(--mono); text-align: center; }
+.skill-tile img { object-fit: contain; filter: brightness(0) invert(.92); }
+:root[data-theme="light"] .skill-tile img { filter: brightness(0) invert(.18); }
+.skill-initial { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 8px; background: var(--tint); color: var(--accent); font-size: 20px; }
+
+@media (hover: hover) {
+  .skill-tile:hover { border-color: var(--accent); color: var(--ink); }
+  :root .skill-tile:hover img { filter: none; }
+}
 
 .education-entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .education-entry + .education-entry { margin-top: 10px; }
 .education-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 10px; background: var(--blue); color: #22201d; }
+.education-meta { display: grid; gap: 3px; color: var(--muted); font: 500 11px/1.5 var(--mono); text-align: right; }
 
 .contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); align-items: center; gap: 28px; padding: clamp(19px, 4vw, 48px); border: 1px solid var(--line); border-radius: 14px; background: var(--contact); }
 .contact-section .eyebrow { margin-bottom: 12px; }
@@ -216,17 +221,16 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
   .company-strip .eyebrow + span { border-left: 0; }
   .company-strip > span { min-height: 48px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .skills-grid { grid-template-columns: 1fr; }
   .contact-inner { grid-template-columns: 1fr; }
   .contact-actions { width: min(100%, 305px); }
 }
 
+@media (max-width: 639px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; margin-top: 24px; }
+}
+
 @media (max-width: 480px) {
   .project-grid { grid-template-columns: 1fr; }
-  .experience-entry summary { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px; }
-  .experience-entry summary > svg { grid-column: 2; grid-row: 1 / span 2; }
-  .experience-meta { text-align: left; }
-  .experience-highlights { padding: 14px 18px 16px 30px; }
   .education-entry { grid-template-columns: auto minmax(0, 1fr); gap: 10px 13px; padding: 14px; }
   .education-meta { grid-column: 2; text-align: left; }
 }

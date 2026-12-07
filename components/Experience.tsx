@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Calendar, MapPin } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
 
 export function Experience() {
@@ -16,13 +16,18 @@ export function Experience() {
           )}
         </div>
         <div className="experience-list">
-          {experience.map(({ company, role, period, location, highlights }, index) => (
-            <details className="experience-entry" key={company} open={index === 0}>
-              <summary>
-                <span className="experience-role"><strong>{company}</strong><span>{role}</span></span>
-                <span className="experience-meta"><span>{period}</span><span>{location}</span></span>
-                <ChevronDown size={20} />
-              </summary>
+          {experience.map(({ company, role, period, location, highlights }) => (
+            <article className="experience-entry" key={company}>
+              <header className="experience-header">
+                <div className="experience-role">
+                  <span className="experience-icon"><Briefcase size={17} aria-hidden="true" /></span>
+                  <div><h3>{role}</h3><p>{company}</p></div>
+                </div>
+                <div className="experience-meta">
+                  <span><Calendar size={13} aria-hidden="true" /> {period}</span>
+                  <span><MapPin size={13} aria-hidden="true" /> {location}</span>
+                </div>
+              </header>
               <ul className="experience-highlights">
                 {highlights.map((highlight) => {
                   const text = typeof highlight === 'string' ? highlight : highlight.text;
@@ -36,7 +41,7 @@ export function Experience() {
                   );
                 })}
               </ul>
-            </details>
+            </article>
           ))}
         </div>
       </div>
