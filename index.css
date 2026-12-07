@@ -202,9 +202,10 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .experience-highlights ul { margin-top: 8px; padding-left: 20px; color: var(--muted); font-size: clamp(14px, 1.15vw, 18px); }
 .experience-highlights ul li + li { margin-top: 6px; }
 
-.skills-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; max-width: 768px; margin: 36px auto 0; padding: 0; list-style: none; }
-.skill-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; aspect-ratio: 1; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--muted); font: 500 11px/1.35 var(--mono); text-align: center; }
-.skill-tile img { object-fit: contain; filter: brightness(0) invert(.92); }
+.skills-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; max-width: clamp(720px, 76vw, 1240px); margin: 36px auto 0; padding: 0; list-style: none; }
+.skill-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: inline-size; gap: clamp(6px, 1vw, 12px); aspect-ratio: 1; padding: clamp(8px, 1.2vw, 12px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--muted); font: 500 11px/1.35 var(--mono); text-align: center; }
+.skill-name { max-width: 100%; font-size: clamp(10px, 9.3cqi, 16px); overflow-wrap: anywhere; }
+.skill-tile img { width: clamp(28px, 38cqi, 40px); height: auto; aspect-ratio: 1; object-fit: contain; filter: brightness(0) invert(.92); }
 :root[data-theme="light"] .skill-tile img { filter: brightness(0) invert(.18); }
 .skill-initial { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 8px; background: var(--tint); color: var(--accent); font-size: 20px; }
 
@@ -260,7 +261,7 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 }
 
 @media (max-width: 639px) {
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; margin-top: 24px; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: min(84vw, 420px); margin-top: 24px; }
 }
 
 @media (max-width: 480px) {

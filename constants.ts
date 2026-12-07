@@ -14,9 +14,9 @@ export const RESUME_DATA: ResumeData = {
         resume: "https://drive.google.com/file/d/1qIDe7IVKzSJD6KScfY4-Y652c_oRart3/view?usp=sharing"
     },
     skills: {
-        languages: ["Python", "C", "JavaScript", "HTML/CSS", "React.js", "FastAPI"],
-        tools: ["Tableau", "SQL", "PostgreSQL", "Snowflake", "MongoDB", "Figma", "GitHub", "Docker", "Hugging Face"],
-        ai_ml: ["PyTorch", "TensorFlow", "LangChain", "LlamaIndex", "FAISS", "PGVector", "Ollama", "Pandas", "NumPy", "OpenCV"]
+        languages: ["Python", "C", "JavaScript", "HTML/CSS", "React.js", "FastAPI", "Streamlit"],
+        tools: ["Tableau", "SQL", "PostgreSQL", "Supabase", "Snowflake", "MongoDB", "Figma", "GitHub", "Docker", "Hugging Face"],
+        ai_ml: ["PyTorch", "TensorFlow", "Scikit-learn", "LangChain", "LangGraph", "LlamaIndex", "AWS Bedrock", "FAISS", "PGVector", "Ollama", "Pandas", "NumPy", "OpenCV"]
     },
     experience: [
         {

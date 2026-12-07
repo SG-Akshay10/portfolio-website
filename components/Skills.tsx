@@ -7,6 +7,8 @@ const skillToSlug: Record<string, string> = {
   Figma: 'figma', GitHub: 'github', Docker: 'docker', 'Hugging Face': 'huggingface', PyTorch: 'pytorch',
   TensorFlow: 'tensorflow', LangChain: 'langchain', LlamaIndex: 'llamaindex', FAISS: 'meta', PGVector: 'postgresql',
   Ollama: 'ollama', Pandas: 'pandas', NumPy: 'numpy', OpenCV: 'opencv',
+  'Scikit-learn': 'scikitlearn', 'AWS Bedrock': 'awsbedrock', Supabase: 'supabase',
+  LangGraph: 'langgraph', Streamlit: 'streamlit',
 };
 
 const { languages, ai_ml, tools } = RESUME_DATA.skills;
@@ -28,7 +30,7 @@ export function Skills() {
                 ) : (
                   <span className="skill-initial" aria-hidden="true">{skill.charAt(0)}</span>
                 )}
-                <span>{skill}</span>
+                <span className="skill-name">{skill}</span>
               </li>
             );
           })}
