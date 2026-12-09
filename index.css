@@ -21,23 +21,6 @@
   --mono: 'Fira Code', ui-monospace, monospace;
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --canvas: #faf6f1;
-  --header: #fffaf5;
-  --surface: #fffcf8;
-  --surface-raised: #f5ede6;
-  --border: #e4d8d0;
-  --border-strong: #ac8b82;
-  --ink: #2a2125;
-  --muted: #594b51;
-  --quiet: #695b60;
-  --accent: #8b432c;
-  --accent-ink: #fffaf5;
-  --accent-hover: #71331f;
-  --contact: #f4e8e3;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -163,8 +146,8 @@ a, button, summary {
   --hero-paper: #eee7db;
   --hero-paper-ink: #242323;
   --hero-paper-muted: #4f4942;
-  --hero-green: #a5cbb8;
-  --hero-green-ink: #20352b;
+  --hero-highlight: #a5cbb8;
+  --hero-highlight-ink: #20352b;
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
   gap: clamp(18px, 1.8vw, 28px);
@@ -205,8 +188,8 @@ a, button, summary {
 .hero h1 mark {
   padding-inline: .09em .13em;
   border-radius: .15em;
-  background: var(--hero-green);
-  color: var(--hero-green-ink);
+  background: var(--hero-highlight);
+  color: var(--hero-highlight-ink);
   white-space: nowrap;
 }
 
@@ -222,16 +205,20 @@ a, button, summary {
 .hero-actions { flex-wrap: wrap; gap: 12px 20px; margin-top: 25px; }
 .hero-actions .hero-primary {
   border-color: #84ae99;
-  background: var(--hero-green);
-  color: var(--hero-green-ink);
+  background: var(--hero-highlight);
+  color: var(--hero-highlight-ink);
 }
-.hero-actions .hero-primary:hover { border-color: #609378; background: #94bea9; }
-.hero-intro .hero-contact { min-height: 44px; color: var(--hero-green-ink); }
+.hero-actions .hero-primary:hover {
+  border-color: #609378;
+  background: #94bea9;
+}
+.hero-intro .hero-contact { min-height: 44px; color: var(--hero-highlight-ink); }
 .hero-intro .hero-contact:hover { text-decoration: underline; }
-.hero-intro :focus-visible { outline-color: var(--hero-green-ink); }
+.hero-intro :focus-visible { outline-color: var(--hero-highlight-ink); }
 
 .engineering-focus {
   --focus-surface: #262326;
+  --focus-tile: #211e21;
   --focus-border: #443c41;
   --focus-ink: #f6eeeb;
   --focus-muted: #c4b7bb;
@@ -268,7 +255,7 @@ a, button, summary {
   align-items: flex-start;
   justify-content: center;
   padding: clamp(16px, 2.1vw, 30px);
-  background: #211e21;
+  background: var(--focus-tile);
 }
 
 .engineering-focus-grid h3 { margin: 12px 0 4px; font-size: 1.16rem; }
@@ -292,9 +279,9 @@ a, button, summary {
 }
 
 .engineering-focus-footer span { color: var(--focus-muted); }
-.engineering-focus-footer a { color: var(--hero-green); font-weight: 700; }
+.engineering-focus-footer a { color: var(--hero-highlight); font-weight: 700; }
 .engineering-focus-footer a:hover { text-decoration: underline; }
-.engineering-focus-footer a:focus-visible { outline-color: var(--hero-green); outline-offset: 0; }
+.engineering-focus-footer a:focus-visible { outline-color: var(--hero-highlight); outline-offset: 0; }
 
 .icon-tile {
   display: inline-grid;

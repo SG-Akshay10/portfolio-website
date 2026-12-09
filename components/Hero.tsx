@@ -14,9 +14,9 @@ export const Hero: React.FC = () => (
     <div className="hero-intro">
       <h1 id="hero-title">Hi, I’m <span className="hero-name"><mark>{RESUME_DATA.name}</mark> </span></h1>
       <div className="hero-lead">
-        <p>I build AI systems, from training models to building and testing AI agents.</p>
-        <p>My favorite part is figuring out why they get things wrong and what I can change to make them better.</p>
-        <p><strong>I’m open to AI and ML engineering roles.</strong></p>
+        <p>I’m a software engineer specializing in all things data and AI.</p>
+        <p>I take projects from messy raw data and open-ended questions to reliable software in production.</p>
+        <p><strong>I’m looking for my next role in AI/ML or Data Science.</strong></p>
       </div>
       <div className="hero-actions">
         <a className="button hero-primary" href="#projects">View all projects <ArrowDownRight size={18} aria-hidden="true" /></a>

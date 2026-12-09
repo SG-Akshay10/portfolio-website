@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Menu, Moon, Phone, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, Menu, Phone, X } from 'lucide-react';
 import { Hero } from './components/Hero';
 import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
@@ -21,13 +21,7 @@ const navLinks = [
 
 const App: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
   const [copyStatus, setCopyStatus] = useState('');
-
-  const switchTheme = () => {
-    document.documentElement.dataset.theme = darkMode ? 'light' : 'dark';
-    setDarkMode(!darkMode);
-  };
 
   const copyEmail = async () => {
     try {
@@ -55,10 +49,6 @@ const App: React.FC = () => {
             ))}
           </nav>
           <div className="header-actions">
-            <button className="icon-button" type="button" onClick={switchTheme}
-              aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}>
-              {darkMode ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
             {links.resume && (
               <a className="button button-small" href={links.resume} target="_blank" rel="noreferrer">
                 Résumé <ArrowUpRight size={15} aria-hidden="true" />
