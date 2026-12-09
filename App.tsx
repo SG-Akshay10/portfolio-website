@@ -94,8 +94,8 @@ const App: React.FC = () => {
 
         <section id="contact" className="contact-card" aria-labelledby="contact-title">
           <div>
-            <h2 id="contact-title">Let’s talk.</h2>
-            <p>I’d love to hear about your AI, machine learning, or software engineering project.</p>
+            <h2 id="contact-title">Let’s build something useful.</h2>
+            <p>Have an AI or software engineering project in mind? I’d like to hear about it.</p>
             <a className="text-link" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
               <Phone size={15} aria-hidden="true" /> {contact.phone}
             </a>
