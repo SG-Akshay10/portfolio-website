@@ -1,50 +1,59 @@
-import { ArrowUpRight, Briefcase, Calendar, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { RESUME_DATA } from '../constants';
+import type { ExperienceItem } from '../types';
+import { DetailCard } from './DetailCard';
 
-export function Experience() {
-  const { experience, links } = RESUME_DATA;
+const roleSummaries: Record<string, string> = {
+  'Digital.ai': 'Built AI tools for mobile app security analysis, documentation support, and business intelligence.',
+  'Matrice.ai': 'Helped build a no-code computer vision platform for training, annotating, exporting, and deploying models.',
+  'Sports Mechanics': 'Built automated cricket commentary and used computer vision to measure bowling performance.',
+};
+
+export const Experience: React.FC = () => {
+  const [activeRole, setActiveRole] = useState<ExperienceItem | null>(null);
 
   return (
-    <section id="experience" className="section section-tinted" aria-labelledby="experience-title">
-      <div className="container">
-        <div className="section-heading">
-          <h2 id="experience-title">Work experience</h2>
-          {links.resume && (
-            <a className="text-link" href={links.resume} target="_blank" rel="noreferrer">
-              View résumé <ArrowUpRight size={15} />
-            </a>
-          )}
-        </div>
-        <div className="experience-list">
-          {experience.map(({ company, role, period, location, highlights }) => (
-            <article className="experience-entry" key={company}>
-              <header className="experience-header">
-                <div className="experience-role">
-                  <span className="experience-icon"><Briefcase size={17} aria-hidden="true" /></span>
-                  <div><h3>{role}</h3><p>{company}</p></div>
-                </div>
-                <div className="experience-meta">
-                  <span><Calendar size={13} aria-hidden="true" /> {period}</span>
-                  <span><MapPin size={13} aria-hidden="true" /> {location}</span>
-                </div>
-              </header>
-              <ul className="experience-highlights">
-                {highlights.map((highlight) => {
-                  const text = typeof highlight === 'string' ? highlight : highlight.text;
-                  return (
-                    <li key={text}>
-                      {text}
-                      {typeof highlight !== 'string' && (
-                        <ul>{highlight.subItems.map((item) => <li key={item}>{item}</li>)}</ul>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </article>
-          ))}
-        </div>
+    <>
+      <div className="panel experience-list">
+        {RESUME_DATA.experience.map((job, index) => (
+          <article className="experience-row" id={`role-${index + 1}`} key={job.company}>
+            <div className="experience-meta">
+              <h3>{job.company}</h3>
+              <span>{job.period}</span>
+              <span><MapPin size={14} aria-hidden="true" /> {job.location}</span>
+            </div>
+            <div className="experience-body">
+              <h4>{job.role}</h4>
+              {roleSummaries[job.company] && <p>{roleSummaries[job.company]}</p>}
+              <button className="card-trigger text-link role-trigger" type="button" aria-haspopup="dialog"
+                aria-label={`View highlights for ${job.company}`} onClick={() => setActiveRole(job)}>
+                View highlights <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+
+      {activeRole && (
+        <DetailCard title={activeRole.company} label="Work experience" onClose={() => setActiveRole(null)}>
+          <p className="detail-lead">{activeRole.role}</p>
+          <div className="detail-meta">
+            <span>{activeRole.period}</span>
+            <span><MapPin size={14} aria-hidden="true" /> {activeRole.location}</span>
+          </div>
+          <ul className="detail-list">
+            {activeRole.highlights.map((highlight) => (
+              typeof highlight === 'string' ? <li key={highlight}>{highlight}</li> : (
+                <li key={highlight.text}>
+                  {highlight.text}
+                  <ul>{highlight.subItems.map((item) => <li key={item}>{item}</li>)}</ul>
+                </li>
+              )
+            ))}
+          </ul>
+        </DetailCard>
+      )}
+    </>
   );
-}
+};
