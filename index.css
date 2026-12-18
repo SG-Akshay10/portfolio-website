@@ -21,23 +21,6 @@
   --mono: 'Fira Code', ui-monospace, monospace;
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --canvas: #f7f5ef;
-  --header: #eeebe3;
-  --surface: #fffcf6;
-  --surface-raised: #f1eee8;
-  --border: #dcd4c4;
-  --border-strong: #b5a995;
-  --ink: #27241d;
-  --muted: #62594c;
-  --quiet: #766e61;
-  --accent: #725219;
-  --accent-ink: #fffdf6;
-  --accent-hover: #816126;
-  --contact: #f0e6cb;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -235,11 +218,11 @@ a, button, summary {
 .hero-intro :focus-visible { outline-color: var(--hero-highlight-ink); }
 
 .engineering-focus {
-  --focus-surface: var(--surface);
-  --focus-tile: var(--header);
-  --focus-border: var(--border);
-  --focus-ink: var(--ink);
-  --focus-muted: var(--muted);
+  --focus-surface: #262326;
+  --focus-tile: #211e21;
+  --focus-border: #443c41;
+  --focus-ink: #f6eeeb;
+  --focus-muted: #c4b7bb;
   display: grid;
   grid-template-rows: auto 1fr auto;
   overflow: clip;
@@ -300,22 +283,6 @@ a, button, summary {
 .engineering-focus-footer a { color: var(--hero-highlight); font-weight: 700; }
 .engineering-focus-footer a:hover { text-decoration: underline; }
 .engineering-focus-footer a:focus-visible { outline-color: var(--hero-highlight); outline-offset: 0; }
-
-.company-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: stretch;
-  margin-top: clamp(18px, 2.2vw, 30px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  text-align: center;
-}
-.company-strip > * { display: grid; place-items: center; min-height: 48px; padding: 9px; }
-.company-strip > * + * { border-left: 1px solid var(--border); }
-.company-strip > span { color: var(--muted); font-size: .95rem; font-weight: 700; }
-.company-strip .eyebrow { justify-content: center; }
-.company-strip a:hover { color: var(--accent); }
 
 .icon-tile {
   display: inline-grid;
@@ -387,22 +354,6 @@ a, button, summary {
 .project-card h3 { font-size: clamp(1.3rem, 1.5vw, 1.5rem); letter-spacing: -.034em; }
 .experience-meta h3, .education-card h3 { font-size: 1.75rem; letter-spacing: -.034em; }
 .project-card p { margin: 8px 0 12px; color: var(--muted); font-size: 1.0625rem; }
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
-}
-.tag-list li {
-  padding: 3px 7px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--header);
-  color: var(--muted);
-  font: 500 .7rem/1.5 var(--mono);
-}
 .project-actions {
   display: flex;
   flex-wrap: wrap;
@@ -532,7 +483,6 @@ a, button, summary {
   filter: brightness(0) invert(.92);
   transition: filter .18s ease;
 }
-:root[data-theme='light'] .skill-logo { filter: brightness(0) invert(.18); }
 .skill-logo-fallback {
   display: grid;
   width: var(--skill-logo-size);
@@ -621,8 +571,6 @@ a, button, summary {
   .hero h1 { font-size: clamp(2.25rem, 8.4vw, 3.65rem); }
   .engineering-focus-grid li { padding: 19px 22px; }
   .skill-grid { --skill-max-columns: 6; }
-  .company-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .company-strip > *:nth-child(odd) { border-left: 0; }
 }
 
 @media (max-width: 660px) {
@@ -638,7 +586,6 @@ a, button, summary {
   .hero-intro { padding-inline: 19px; }
   .engineering-focus-grid li { padding-inline: 14px; }
   .engineering-focus-footer, .engineering-focus h2 { padding-inline: 14px; }
-  .company-strip > * { min-height: 42px; padding: 7px 5px; }
 }
 
 @media (max-width: 360px) {

@@ -51,9 +51,6 @@ export const Projects: React.FC = () => {
                 </button>
               </h3>
               <p>{summary ?? project.description[0]}</p>
-              <ul className="tag-list" aria-label={`${project.name} technologies`}>
-                {project.tech.split(', ').map((technology) => <li key={technology}>{technology}</li>)}
-              </ul>
               <ProjectLinks project={project} />
             </article>
           );

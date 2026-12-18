@@ -1,14 +1,43 @@
 import React from 'react';
 import { RESUME_DATA } from '../constants';
+import awsBedrockLogo from '../assest/logo/awsbedrock-color.svg';
+import langGraphLogo from '../assest/logo/langgraph-color.svg';
+import llamaIndexLogo from '../assest/logo/llamaindex-color.svg';
+import scikitLearnLogo from '../assest/logo/scikitlearn-color.svg';
+import streamlitLogo from '../assest/logo/streamlit-color.svg';
+import supabaseLogo from '../assest/logo/supabase-color.svg';
 
-const skillToSlug: Record<string, string> = {
-  Python: 'python', C: 'c', JavaScript: 'javascript', 'HTML/CSS': 'html5', 'React.js': 'react',
-  FastAPI: 'fastapi', Streamlit: 'streamlit', PyTorch: 'pytorch', TensorFlow: 'tensorflow',
-  'Scikit-learn': 'scikitlearn', LangChain: 'langchain', LangGraph: 'langgraph', LlamaIndex: 'llamaindex',
-  'AWS Bedrock': 'awsbedrock', FAISS: 'meta', PGVector: 'postgresql', Ollama: 'ollama',
-  Pandas: 'pandas', NumPy: 'numpy', OpenCV: 'opencv', Tableau: 'tableau', SQL: 'sqlite',
-  PostgreSQL: 'postgresql', Supabase: 'supabase', Snowflake: 'snowflake', MongoDB: 'mongodb',
-  Figma: 'figma', GitHub: 'github', Docker: 'docker', 'Hugging Face': 'huggingface',
+const skillLogos: Record<string, string> = {
+  Python: '/logos/python-color.svg',
+  C: '/logos/c-color.svg',
+  JavaScript: '/logos/javascript-color.svg',
+  'HTML/CSS': '/logos/html5-color.svg',
+  'React.js': '/logos/react-color.svg',
+  FastAPI: '/logos/fastapi-color.svg',
+  Streamlit: streamlitLogo,
+  PyTorch: '/logos/pytorch-color.svg',
+  TensorFlow: '/logos/tensorflow-color.svg',
+  'Scikit-learn': scikitLearnLogo,
+  LangChain: '/logos/langchain-white.svg',
+  LangGraph: langGraphLogo,
+  LlamaIndex: llamaIndexLogo,
+  'AWS Bedrock': awsBedrockLogo,
+  FAISS: '/logos/meta-color.svg',
+  PGVector: '/logos/postgresql-color.svg',
+  Ollama: '/logos/ollama-white.svg',
+  Pandas: '/logos/pandas-white.svg',
+  NumPy: '/logos/numpy-white.svg',
+  OpenCV: '/logos/opencv-color.svg',
+  Tableau: '/logos/tableau-color.svg',
+  SQL: '/logos/sqlite-white.svg',
+  PostgreSQL: '/logos/postgresql-color.svg',
+  Supabase: supabaseLogo,
+  Snowflake: '/logos/snowflake-color.svg',
+  MongoDB: '/logos/mongodb-color.svg',
+  Figma: '/logos/figma-color.svg',
+  GitHub: '/logos/github-white.svg',
+  Docker: '/logos/docker-color.svg',
+  'Hugging Face': '/logos/huggingface-color.svg',
 };
 
 const { languages, ai_ml, tools } = RESUME_DATA.skills;
@@ -17,8 +46,7 @@ const skills = [...languages, ...ai_ml, ...tools];
 export const Skills: React.FC = () => (
   <ul className="skill-grid">
     {skills.map((skill) => {
-      const slug = skillToSlug[skill];
-      const logo = slug && `/logos/${slug}-color.svg`;
+      const logo = skillLogos[skill];
 
       return (
         <li className="skill-card" key={skill}>
