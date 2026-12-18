@@ -51,7 +51,6 @@ export const Projects: React.FC = () => {
                 </button>
               </h3>
               <p>{summary ?? project.description[0]}</p>
-              <ProjectTechnologies tech={project.tech} />
               <ProjectLinks project={project} />
             </article>
           );
@@ -65,7 +64,6 @@ export const Projects: React.FC = () => {
 const ProjectDetails: React.FC<{ project: ProjectItem; onClose: () => void }> = ({ project, onClose }) => (
   <DetailCard title={project.name} label={projectPreviews.get(project.name)?.kind ?? defaultPreview.kind} onClose={onClose}>
     <p className="detail-lead">{project.description[0]}</p>
-    <ProjectTechnologies tech={project.tech} />
     {project.description.length > 1 && (
       <ul className="detail-list">
         {project.description.slice(1).map((point) => <li key={point}>{point}</li>)}
@@ -73,12 +71,6 @@ const ProjectDetails: React.FC<{ project: ProjectItem; onClose: () => void }> = 
     )}
     <ProjectLinks project={project} />
   </DetailCard>
-);
-
-const ProjectTechnologies: React.FC<{ tech: string }> = ({ tech }) => (
-  <ul className="tag-list" aria-label="Technologies">
-    {tech.split(', ').map((label) => <li className="tag" key={label}>{label}</li>)}
-  </ul>
 );
 
 const ProjectLinks: React.FC<{ project: ProjectItem }> = ({ project }) => {

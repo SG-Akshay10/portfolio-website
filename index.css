@@ -110,6 +110,7 @@ a, button, summary {
 .nav-links a:hover, .site-footer a:hover { color: var(--accent); }
 
 .header-actions, .hero-actions, .contact-actions { gap: 10px; }
+.header-actions { flex: none; }
 
 .button, .icon-button {
   display: inline-flex;
@@ -353,23 +354,6 @@ a, button, summary {
 .project-card h3 { font-size: clamp(1.3rem, 1.5vw, 1.5rem); letter-spacing: -.034em; }
 .experience-meta h3, .education-card h3 { font-size: 1.75rem; letter-spacing: -.034em; }
 .project-card p { margin: 8px 0 12px; color: var(--muted); font-size: 1.0625rem; }
-.project-card .tag { min-width: 0; overflow-wrap: anywhere; }
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tag {
-  padding: 3px 7px;
-  border-radius: 5px;
-  background: var(--surface-raised);
-  color: var(--muted);
-  font: 400 .87rem/1.5 var(--mono);
-}
 .project-actions {
   display: flex;
   flex-wrap: wrap;
@@ -561,8 +545,7 @@ a, button, summary {
 }
 .footer-links { gap: 17px; }
 
-@media (max-width: 850px) {
-  .site-width { width: calc(100% - 40px); }
+@media (max-width: 900px) {
   .header-inner { min-height: 56px; }
   .nav-links {
     display: none;
@@ -577,6 +560,10 @@ a, button, summary {
   .nav-links a { padding: 9px 12px; border-radius: 6px; }
   .nav-links a:hover { background: var(--surface-raised); }
   .menu-toggle { display: inline-flex; }
+}
+
+@media (max-width: 850px) {
+  .site-width { width: calc(100% - 40px); }
 }
 
 @media (max-width: 900px) {
@@ -594,6 +581,8 @@ a, button, summary {
 }
 
 @media (max-width: 400px) {
+  .header-inner { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+  .header-actions { gap: 6px; margin-left: auto; }
   .hero-intro { padding-inline: 19px; }
   .engineering-focus-grid li { padding-inline: 14px; }
   .engineering-focus-footer, .engineering-focus h2 { padding-inline: 14px; }
@@ -601,8 +590,6 @@ a, button, summary {
 
 @media (max-width: 360px) {
   .site-width { width: calc(100% - 32px); }
-  .header-inner { gap: 10px; }
-  .header-actions { gap: 6px; }
   .hero-actions .button { padding-inline: 10px; }
   .eyebrow { letter-spacing: 0; }
 }

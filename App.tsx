@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Menu, Phone, X } from 'lucide-react';
 import { Hero } from './components/Hero';
 import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
@@ -49,9 +49,15 @@ const App: React.FC = () => {
             ))}
           </nav>
           <div className="header-actions">
+            <a className="icon-button" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+              <Github size={19} aria-hidden="true" />
+            </a>
+            <a className="icon-button" href={links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <Linkedin size={19} aria-hidden="true" />
+            </a>
             {links.resume && (
               <a className="button button-small" href={links.resume} target="_blank" rel="noreferrer">
-                Résumé <ArrowUpRight size={15} aria-hidden="true" />
+                Resume <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             )}
             <button id="menu-toggle" className="icon-button menu-toggle" type="button"
