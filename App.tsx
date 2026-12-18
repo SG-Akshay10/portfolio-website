@@ -81,16 +81,15 @@ const App: React.FC = () => {
           <Experience />
         </section>
 
-        <div className="content-section background-grid">
-          <section id="skills" aria-labelledby="skills-title">
-            <div className="section-heading"><h2 id="skills-title">Technical skills</h2></div>
-            <Skills />
-          </section>
-          <section id="education" aria-labelledby="education-title">
-            <div className="section-heading"><h2 id="education-title">Education</h2></div>
-            <Education />
-          </section>
-        </div>
+        <section id="skills" className="content-section" aria-labelledby="skills-title">
+          <div className="section-heading"><h2 id="skills-title">Technical skills</h2></div>
+          <Skills />
+        </section>
+
+        <section id="education" className="content-section" aria-labelledby="education-title">
+          <div className="section-heading"><h2 id="education-title">Education</h2></div>
+          <Education />
+        </section>
 
         <section id="contact" className="contact-card" aria-labelledby="contact-title">
           <div>
